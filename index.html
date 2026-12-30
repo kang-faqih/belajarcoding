@@ -4,35 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penjelajah Kode · Code Explorer</title>
-<style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:#eef6ff;color:#17324d;line-height:1.4}
-  main{max-width:460px;margin:auto;padding:16px}
-  h1{margin:8px 0 0;font-size:1.6rem}
-  .en{display:block;font-size:.8em;font-style:italic;opacity:.75;font-weight:normal}
-  .card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
-  button{font:inherit;font-weight:bold;border:0;border-radius:12px;padding:10px;cursor:pointer;background:#dbe9fb;color:#17324d;min-height:52px}
-  button:disabled{opacity:.45;cursor:default}
-  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  #grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-  .cell{aspect-ratio:1;background:#e3f4e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem}
-  .wall{background:#b8a58f}
-  .robot{width:80%;height:80%;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem}
-  #program{min-height:44px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-  .block{background:#ffd66b;border-radius:8px;padding:6px 10px;font-weight:bold}
-  .block.active{outline:3px solid #e4572e}
-  #run{background:#1f9d55;color:#fff}
-  #msg,#msg2{font-weight:bold;min-height:3em}
-  [hidden]{display:none!important}
-  .mod{display:block;width:100%;text-align:left;margin-top:8px}
-  .lvl{margin:18px 0 0;font-size:1.1rem}
-  svg{width:100%;background:#f7fbff;border-radius:12px}
-  .loop{border:3px solid #f59e0b;border-radius:12px;padding:8px;margin-top:8px}
-  .count{display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .count button{width:56px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  #run2{background:#1f9d55;color:#fff}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
@@ -102,251 +74,93 @@
     <button id="next2" hidden>Lanjut ➜<span class="en">next</span></button>
   </div>
   </section>
+
+  <section id="m3" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title3"></strong>
+    <p>Ajari robot memilih. Robot mengulang aturanmu sampai bertemu bintang ⭐.
+      <span class="en">Teach the robot to decide. It repeats your rule until it reaches the star ⭐.</span></p>
+    <div id="grid3"></div>
+  </div>
+  <div class="card">
+    <div class="loop">
+      <strong>❓ JIKA ada tembok di depan<span class="en">IF there is a wall ahead</span></strong>
+      <div id="simple"><select id="yes" aria-label="maka / then"></select></div>
+      <div id="nested" class="loop">
+        <strong>❓ JIKA kanan kosong<span class="en">IF the right side is open</span></strong>
+        <select id="open" aria-label="maka / then"></select>
+        <strong>JIKA TIDAK<span class="en">ELSE</span></strong>
+        <select id="closed" aria-label="jika tidak / else"></select>
+      </div>
+      <strong>JIKA TIDAK<span class="en">ELSE</span></strong>
+      <select id="no" aria-label="jika tidak / else"></select>
+    </div>
+    <div class="two" style="margin-top:8px">
+      <button id="reset3">⟲ Ulangi<span class="en">reset</span></button>
+      <button id="run3">▶ Jalankan<span class="en">run</span></button>
+    </div>
+    <p id="msg3" aria-live="polite"></p>
+    <button id="next3" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+  </section>
+
+  <section id="m4" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title4"></strong>
+    <p id="story4"></p>
+    <div id="grid4"></div>
+  </div>
+  <div class="card">
+    <p>Ketuk blok yang salah, lalu perbaiki.<span class="en">Tap the wrong block, then fix it.</span></p>
+    <div id="code"></div>
+    <div class="row">
+      <button data-fix="left">↺ Ganti<span class="en">turn left</span></button>
+      <button data-fix="move">⬆ Ganti<span class="en">move</span></button>
+      <button data-fix="right">↻ Ganti<span class="en">turn right</span></button>
+    </div>
+    <div class="two" style="margin-top:8px">
+      <button id="add4">➕ Tambah setelahnya<span class="en">add after</span></button>
+      <button id="del4">⌫ Hapus<span class="en">delete</span></button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="reset4">⟲ Ulangi<span class="en">reset</span></button>
+      <button id="step4">👣 Selangkah<span class="en">step</span></button>
+      <button id="run4">▶ Jalankan<span class="en">run</span></button>
+    </div>
+    <p id="msg4" aria-live="polite"></p>
+    <button id="next4" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+  </section>
+  <section id="m5" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title5"></strong>
+    <p>Variabel adalah kotak bernama yang menyimpan nilai. Nama kotak ini: <b>score</b>.
+      <span class="en">A variable is a named box that keeps a value. This box is called score.</span></p>
+    <p id="story5"></p>
+    <div id="track"></div>
+    <div>score<div id="score" aria-live="polite"></div></div>
+  </div>
+  <div class="card">
+    <label><b>set</b> score = <span class="en">skor awal / starting score</span><select id="begin5"></select></label>
+    <label>⭐ <b>change</b> score <span class="en">ubah skor / change the score</span><select id="star5"></select></label>
+    <label id="bombrule">💣 <b>change</b> score <span class="en">ubah skor / change the score</span><select id="bomb5"></select></label>
+    <label>🤔 Tebak skor akhir<span class="en">Guess the final score</span><input id="guess5" type="number" inputmode="numeric"></label>
+    <button id="run5" class="mod">▶ Jalankan<span class="en">run</span></button>
+    <p id="msg5" aria-live="polite"></p>
+    <button id="next5" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+  </section>
 </main>
 
-<script>
-// Arah: 0 atas, 1 kanan, 2 bawah, 3 kiri. Posisi: [kolom, baris]
-const LEVELS = [
-  { start:[0,4], dir:1, star:[3,4], walls:[] },
-  { start:[0,4], dir:1, star:[2,2], walls:[] },
-  { start:[0,4], dir:1, star:[4,4], walls:[[2,4],[2,3]] }
-];
-const LABEL = { move:'⬆ move', left:'↺ left', right:'↻ right' };
-const STEP = [[0,-1],[1,0],[0,1],[-1,0]];
-const $ = id => document.getElementById(id);
-
-let level = 0, program = [], pos, dir, running = false, finished = false;
-
-const same = (a,b) => a[0]===b[0] && a[1]===b[1];
-const say = (id, en) => $('msg').innerHTML = id + '<span class="en">' + en + '</span>';
-
-function draw(){
-  const L = LEVELS[level];
-  $('grid').innerHTML = '';
-  for(let y=0;y<5;y++) for(let x=0;x<5;x++){
-    const c = document.createElement('div');
-    c.className = 'cell';
-    if(L.walls.some(w => same(w,[x,y]))) c.classList.add('wall');
-    if(same(pos,[x,y])){
-      c.innerHTML = '<div class="robot" style="transform:rotate(' + dir*90 + 'deg)">▲</div>';
-    } else if(same(L.star,[x,y])) c.textContent = '⭐';
-    $('grid').appendChild(c);
-  }
-}
-
-function showProgram(active){
-  $('program').innerHTML = program.map((c,i) =>
-    '<span class="block' + (i===active?' active':'') + '">' + LABEL[c] + '</span>').join('');
-}
-
-function restart(){
-  pos = [...LEVELS[level].start];
-  dir = LEVELS[level].dir;
-  finished = false;
-  draw();
-}
-
-function load(){
-  program = [];
-  $('title').innerHTML = 'Tantangan ' + (level+1) + ' dari 3<span class="en">Challenge ' + (level+1) + ' of 3</span>';
-  $('next').hidden = true;
-  $('msg').innerHTML = '';
-  restart();
-  showProgram();
-}
-
-function lock(on){
-  running = on;
-  $('m1').querySelectorAll('button').forEach(b => b.disabled = on);
-}
-
-async function run(){
-  if(!program.length) return say('Susun perintah dulu.', 'Add some commands first.');
-  restart();
-  lock(true);
-  say('Robot berjalan…', 'The robot is moving…');
-  const L = LEVELS[level];
-  for(let i=0;i<program.length;i++){
-    showProgram(i);
-    await new Promise(r => setTimeout(r,450));
-    if(program[i]==='left') dir = (dir+3)%4;
-    else if(program[i]==='right') dir = (dir+1)%4;
-    else {
-      const n = [pos[0]+STEP[dir][0], pos[1]+STEP[dir][1]];
-      if(n[0]<0||n[0]>4||n[1]<0||n[1]>4||L.walls.some(w => same(w,n))){
-        lock(false);
-        return say('Ups, robot menabrak! Cari bug-nya.', 'Oops, the robot crashed! Find the bug.');
-      }
-      pos = n;
-    }
-    draw();
-    if(same(pos,L.star)){ finished = true; break; }
-  }
-  lock(false);
-  if(!finished) return say('Belum sampai. Coba perbaiki!', 'Not there yet. Try to fix it!');
-  say('Hebat! Bintang didapat!', 'Great! You got the star!');
-  if(level < LEVELS.length-1) $('next').hidden = false;
-  else {
-    try { localStorage.setItem('badge1','yes'); } catch(e){}
-    showBadge();
-  }
-}
-
-const earned = {};
-function has(k){
-  if(earned[k]) return true;
-  try { return localStorage.getItem(k)==='yes'; } catch(e){ return false; }
-}
-function showBadge(){
-  earned.badge1 = true;
-  drawMap();
-}
-
-// ---------- Peta belajar ----------
-const MAP = [
-  ['Level 1 · Penjelajah','Explorer',[['Perintah','Commands'],['Perulangan','Loops'],['Keputusan','Decisions'],['Debugging','Debugging']]],
-  ['Level 2 · Pencipta','Creator',[['Variabel','Variables'],['Kejadian','Events'],['Fungsi','Functions'],['Proyek game','Game project']]],
-  ['Level 3 · Inovator','Innovator',[['HTML & CSS','HTML & CSS'],['JavaScript','JavaScript'],['Data & AI','Data & AI'],['Karya akhir','Capstone']]]
-];
-
-function show(id){
-  ['map','m1','m2'].forEach(s => $(s).hidden = s!==id);
-  window.scrollTo(0,0);
-}
-
-function drawMap(){
-  const badges = [];
-  if(has('badge1')) badges.push('🏅 Lencana Perintah / Commands');
-  if(has('badge2')) badges.push('🏅 Lencana Perulangan / Loops');
-  $('badge').innerHTML = badges.length ? '<div class="card"><strong>' + badges.join('<br>') + '</strong></div>' : '';
-  $('modules').innerHTML = '';
-  let n = 0;
-  MAP.forEach(([id,en,mods]) => {
-    const h = document.createElement('h2');
-    h.className = 'lvl';
-    h.textContent = id + ' / ' + en;
-    $('modules').appendChild(h);
-    mods.forEach(([mi,me]) => {
-      const num = ++n;
-      const ready = num===1 || (num===2 && has('badge1'));
-      const icon = has('badge'+num) ? '✅' : ready ? '▶' : '🔒';
-      const note = num>2 ? ' · segera / soon' : ready ? '' : ' · selesaikan Modul 1 / finish Module 1';
-      const b = document.createElement('button');
-      b.className = 'mod';
-      b.disabled = !ready;
-      b.innerHTML = icon + ' ' + num + '. ' + mi + '<span class="en">' + me + note + '</span>';
-      b.onclick = () => {
-        if(num===1){ level = 0; load(); show('m1'); }
-        else { level2 = 0; load2(); show('m2'); }
-      };
-      $('modules').appendChild(b);
-    });
-  });
-}
-
-// ---------- Modul 2: Perulangan ----------
-const SHAPES = [
-  { id:'Persegi', en:'Square', x:90, y:210, h:0, len:120, times:4, turn:'90' },
-  { id:'Segitiga', en:'Triangle', x:90, y:210, h:0, len:120, times:3, turn:'120' },
-  { id:'Bintang', en:'Star', x:95, y:245, h:18, len:180, times:5, turn:'144' }
-];
-let level2 = 0, body = [], times = 2, drawing = false;
-
-function trace(S, blocks, count){
-  let x = S.x, y = S.y, h = S.h;
-  const lines = [];
-  for(let i=0;i<count;i++) for(const b of blocks){
-    if(b==='F'){
-      const nx = x + S.len*Math.sin(h*Math.PI/180), ny = y - S.len*Math.cos(h*Math.PI/180);
-      lines.push([x,y,nx,ny]);
-      x = nx; y = ny;
-    } else h += Number(b);
-  }
-  return lines;
-}
-
-// Dua gambar sama jika kumpulan garisnya sama
-const keys = lines => [...new Set(lines.map(l =>
-  [[l[0],l[1]],[l[2],l[3]]].map(p => p.map(Math.round).join(',')).sort().join(' ')))].sort().join('|');
-
-const svgLine = (l, style) => '<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[3]+'" '+style+'/>';
-
-function drawShape(lines){
-  const S = SHAPES[level2];
-  const guide = trace(S, ['F',S.turn], S.times).map(l => svgLine(l,'stroke="#9bb3cc" stroke-width="4" stroke-dasharray="8 6"'));
-  const ink = lines.map(l => svgLine(l,'stroke="#e4572e" stroke-width="6" stroke-linecap="round"'));
-  $('canvas').innerHTML = guide.join('') + ink.join('') + '<circle cx="'+S.x+'" cy="'+S.y+'" r="8" fill="#2563eb"/>';
-}
-
-function showLoop(){
-  $('times').textContent = times;
-  $('body').innerHTML = body.map(b => '<span class="block">' + (b==='F' ? '⬆ move' : '↻ turn '+b+'°') + '</span>').join('');
-}
-
-function say2(id, en){ $('msg2').innerHTML = id + '<span class="en">' + en + '</span>'; }
-
-function load2(){
-  const S = SHAPES[level2];
-  body = []; times = 2;
-  $('title2').innerHTML = S.id + ' (' + (level2+1) + ' dari 3)<span class="en">' + S.en + '</span>';
-  $('msg2').innerHTML = '';
-  $('next2').hidden = true;
-  drawShape([]);
-  showLoop();
-}
-
-function lock2(on){
-  drawing = on;
-  $('m2').querySelectorAll('button').forEach(b => b.disabled = on);
-}
-
-async function run2(){
-  if(!body.length) return say2('Isi kotak perulangan dulu.', 'Fill the repeat box first.');
-  const S = SHAPES[level2];
-  const lines = trace(S, body, times);
-  lock2(true);
-  $('next2').hidden = true;
-  say2('Menggambar…', 'Drawing…');
-  drawShape([]);
-  for(let i=1;i<=lines.length;i++){
-    await new Promise(r => setTimeout(r,300));
-    drawShape(lines.slice(0,i));
-  }
-  lock2(false);
-  if(keys(lines) !== keys(trace(S, ['F',S.turn], S.times)))
-    return say2('Belum sama. Cek jumlah ulangan dan sudutnya.', 'Not the same yet. Check the repeat number and angle.');
-  say2('Hebat! Bentuknya pas!', 'Great! The shape matches!');
-  if(level2 < SHAPES.length-1) $('next2').hidden = false;
-  else {
-    earned.badge2 = true;
-    try { localStorage.setItem('badge2','yes'); } catch(e){}
-    drawMap();
-    say2('Hebat! Kamu dapat Lencana Perulangan 🏅', 'You earned the Loops Badge!');
-  }
-}
-
-document.querySelectorAll('[data-b]').forEach(el => el.onclick = () => {
-  if(body.length<4){ body.push(el.dataset.b); showLoop(); }
-});
-$('minus').onclick = () => { if(times>1){ times--; showLoop(); } };
-$('plus').onclick = () => { if(times<8){ times++; showLoop(); } };
-$('undo2').onclick = () => { body.pop(); showLoop(); };
-$('reset2').onclick = load2;
-$('run2').onclick = run2;
-$('next2').onclick = () => { level2++; load2(); };
-document.querySelectorAll('.back').forEach(b => b.onclick = () => { drawMap(); show('map'); });
-
-document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => {
-  if(running || program.length>=20) return;
-  program.push(b.dataset.cmd);
-  showProgram();
-});
-$('undo').onclick = () => { program.pop(); showProgram(); };
-$('reset').onclick = load;
-$('run').onclick = run;
-$('next').onclick = () => { level++; load(); };
-
-drawMap();
-</script>
+<script src="inti.js"></script>
+<script src="modul1.js"></script>
+<script src="modul2.js"></script>
+<script src="modul3.js"></script>
+<script src="modul4.js"></script>
+<script src="modul5.js"></script>
+<script src="peta.js"></script>
 </body>
 </html>
