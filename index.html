@@ -153,6 +153,145 @@
     <button id="next5" hidden>Lanjut ➜<span class="en">next</span></button>
   </div>
   </section>
+  <section id="m6" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title6"></strong>
+    <p>Kejadian adalah sesuatu yang memicu aksi.<span class="en">An event is something that starts an action.</span></p>
+    <p id="story6"></p>
+    <label id="rowL"><b>KETIKA</b> tombol ◀ ditekan<span class="en">WHEN ◀ is pressed</span><select id="evL"></select></label>
+    <label id="rowR"><b>KETIKA</b> tombol ▶ ditekan<span class="en">WHEN ▶ is pressed</span><select id="evR"></select></label>
+    <label id="rowA"><b>KETIKA</b> 🍎 tertangkap<span class="en">WHEN an apple is caught</span><select id="evA"></select></label>
+    <label id="rowB"><b>KETIKA</b> 💣 tertangkap<span class="en">WHEN a bomb is caught</span><select id="evB"></select></label>
+    <button id="start6" class="mod">▶ Mulai<span class="en">start</span></button>
+  </div>
+  <div class="card" id="play6">
+    <strong id="points" aria-live="polite"></strong>
+    <div id="field"></div>
+    <div class="two">
+      <button id="btnL" aria-label="kiri / left">◀</button>
+      <button id="btnR" aria-label="kanan / right">▶</button>
+    </div>
+    <p id="msg6" aria-live="polite"></p>
+    <button id="next6" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+  </section>
+  <section id="m7" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title7"></strong>
+    <p>Fungsi adalah resep bernama. <b>Call</b> (panggil) untuk memakainya.
+      <span class="en">A function is a named recipe. Call it to use it.</span></p>
+    <p id="story7"></p>
+    <div>Target<div class="city" id="target"></div></div>
+    <div>Kotamu / Your city<div class="city" id="built"></div></div>
+  </div>
+  <div class="card">
+    <strong>1. Isi fungsi<span class="en">Fill the function (bottom → top)</span></strong>
+    <div id="funcs"></div>
+    <div class="row" id="partbtns" style="margin-top:8px"></div>
+    <button id="undoPart" class="mod">⌫ Hapus bagian<span class="en">delete part</span></button>
+  </div>
+  <div class="card">
+    <strong>2. Panggil fungsi<span class="en">Call the function</span></strong>
+    <div class="row" id="callbtns" style="margin-top:8px"></div>
+    <div id="calls" class="chips"></div>
+    <button id="undoCall" class="mod">⌫ Hapus panggilan<span class="en">delete call</span></button>
+    <label id="guessrow">🤔 Total jendela?<span class="en">Total windows?</span><input id="guess7" type="number" inputmode="numeric"></label>
+    <div class="two" style="margin-top:8px">
+      <button id="reset7">⟲ Ulangi<span class="en">reset</span></button>
+      <button id="run7">▶ Jalankan<span class="en">run</span></button>
+    </div>
+    <p id="msg7" aria-live="polite"></p>
+    <button id="next7" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+  </section>
+  <section id="m8" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong>1. Desain game<span class="en">Design your game</span></strong>
+    <label>Nama game<span class="en">Game name</span><input id="name8" maxlength="30" autocomplete="off"></label>
+    <label>Pemain<span class="en">Player</span><select id="hero8"></select></label>
+    <label>Tangkap<span class="en">Catch</span><select id="good8"></select></label>
+    <label>Hindari<span class="en">Avoid</span><select id="bad8"></select></label>
+    <label>Kecepatan<span class="en">Speed</span><select id="speed8"></select></label>
+    <label>Skor untuk menang<span class="en">Score to win</span><select id="goal8"></select></label>
+  </div>
+  <div class="card">
+    <strong>2. Tulis aturan<span class="en">Code the rules</span></strong>
+    <label><b>set</b> lives =<span class="en">starting lives</span><select id="lives8"></select></label>
+    <label><b>KETIKA</b> menangkap target<span class="en">WHEN you catch it</span><select id="catch8"></select></label>
+    <label><b>KETIKA</b> terkena rintangan<span class="en">WHEN you hit an obstacle</span><select id="hit8"></select></label>
+    <label><b>JIKA</b> skor sudah setengah target<span class="en">IF score reaches half the goal</span><select id="level8"></select></label>
+  </div>
+  <div class="card" id="play8">
+    <strong>3. Uji dan perbaiki<span class="en">Test and fix</span></strong>
+    <div id="hud8" aria-live="polite"></div>
+    <div id="field8"></div>
+    <div class="two">
+      <button id="left8" aria-label="kiri / left">◀</button>
+      <button id="right8" aria-label="kanan / right">▶</button>
+      <button id="start8">▶ Mulai<span class="en">start</span></button>
+      <button id="stop8">■ Berhenti<span class="en">stop</span></button>
+    </div>
+    <p id="msg8" aria-live="polite"></p>
+  </div>
+  </section>
+  <section id="m9" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title9"></strong>
+    <p><b>HTML</b> menyusun isi, <b>CSS</b> menghiasnya.<span class="en">HTML builds the content, CSS styles it.</span></p>
+    <p id="story9"></p>
+    <p>🔒 Jangan tulis nama lengkap, alamat, atau sekolah.<span class="en">Do not write your full name, address or school.</span></p>
+  </div>
+  <div class="card">
+    <textarea id="editor" rows="9" aria-label="Kode / Code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <div id="keys"><button data-key="&lt;">&lt;</button><button data-key="&gt;">&gt;</button><button data-key="/">/</button><button data-key="{">{</button><button data-key="}">}</button><button data-key=":">:</button><button data-key=";">;</button></div>
+    <strong>Hasil / Preview</strong>
+    <iframe id="preview" title="Hasil / Preview" sandbox=""></iframe>
+    <div class="two">
+      <button id="reset9">⟲ Ulangi<span class="en">reset</span></button>
+      <button id="check9">✔ Periksa<span class="en">check</span></button>
+    </div>
+    <p id="msg9" aria-live="polite"></p>
+    <button id="next9" hidden>Lanjut ➜<span class="en">next</span></button>
+    <button id="download9" class="mod" hidden>⬇ Unduh halamanku<span class="en">download my page</span></button>
+  </div>
+  </section>
+  <section id="m10" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title10"></strong>
+    <p><b>JavaScript</b> membuat halaman bisa bereaksi.<span class="en">JavaScript makes a page react.</span></p>
+    <p id="story10"></p>
+  </div>
+  <div class="card">
+    <textarea id="editor10" rows="12" aria-label="Kode / Code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    <div class="keys"><button data-js='"'>"</button><button data-js='('>(</button><button data-js=')'>)</button><button data-js='{'>{</button><button data-js='}'>}</button><button data-js='='>=</button><button data-js=';'>;</button><button data-js='+'>+</button></div>
+    <button id="run10" class="mod">▶ Jalankan dan periksa<span class="en">run and check</span></button>
+    <p id="msg10" aria-live="polite"></p>
+    <strong>Kuismu / Your quiz</strong>
+    <iframe id="preview10" title="Kuismu / Your quiz" sandbox="allow-scripts"></iframe>
+    <div class="two">
+      <button id="reset10">⟲ Ulangi<span class="en">start over</span></button>
+      <button id="saved10">📂 Kode terakhir<span class="en">last code</span></button>
+    </div>
+    <button id="next10" class="mod" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+  </section>
+  <section id="m11" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title11"></strong>
+    <p><b>AI</b> belajar dari contoh yang disebut <b>data</b>.<span class="en">AI learns from examples called data.</span></p>
+    <div id="work11"></div>
+    <button id="run11" class="mod">▶ Latih dan uji<span class="en">train and test</span></button>
+    <div id="result11" aria-live="polite"></div>
+    <p id="msg11" aria-live="polite"></p>
+    <button id="next11" class="mod" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+  </section>
 </main>
 
 <script src="inti.js"></script>
@@ -161,6 +300,12 @@
 <script src="modul3.js"></script>
 <script src="modul4.js"></script>
 <script src="modul5.js"></script>
+<script src="modul6.js"></script>
+<script src="modul7.js"></script>
+<script src="modul8.js"></script>
+<script src="modul9.js"></script>
+<script src="modul10.js"></script>
+<script src="modul11.js"></script>
 <script src="peta.js"></script>
 </body>
 </html>
