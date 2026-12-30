@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Penjelajah Kode · Code Explorer</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Trebuchet MS",system-ui,sans-serif;background:#eef6ff;color:#17324d;line-height:1.4}
+  main{max-width:460px;margin:auto;padding:16px}
+  h1{margin:8px 0 0;font-size:1.6rem}
+  .en{display:block;font-size:.8em;font-style:italic;opacity:.75;font-weight:normal}
+  .card{background:#fff;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 2px 8px #0001}
+  button{font:inherit;font-weight:bold;border:0;border-radius:12px;padding:10px;cursor:pointer;background:#dbe9fb;color:#17324d;min-height:52px}
+  button:disabled{opacity:.45;cursor:default}
+  .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  #grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+  .cell{aspect-ratio:1;background:#e3f4e1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:2rem}
+  .wall{background:#b8a58f}
+  .robot{width:80%;height:80%;background:#2563eb;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem}
+  #program{min-height:44px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .block{background:#ffd66b;border-radius:8px;padding:6px 10px;font-weight:bold}
+  .block.active{outline:3px solid #e4572e}
+  #run{background:#1f9d55;color:#fff}
+  #msg{font-weight:bold;min-height:3em}
+</style>
+</head>
+<body>
+<main>
+  <h1>Penjelajah Kode<span class="en">Code Explorer</span></h1>
+  <div id="badge"></div>
+
+  <div class="card">
+    <strong id="title"></strong>
+    <p>Bantu robot biru mengambil bintang ⭐ dengan menyusun perintah.
+      <span class="en">Help the blue robot get the star ⭐ by putting commands in order.</span></p>
+    <div id="grid"></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <button data-cmd="left">↺ Belok kiri<span class="en">turn left</span></button>
+      <button data-cmd="move">⬆ Maju<span class="en">move</span></button>
+      <button data-cmd="right">↻ Belok kanan<span class="en">turn right</span></button>
+    </div>
+    <div id="program" aria-label="Program"></div>
+    <div class="row">
+      <button id="undo">⌫ Hapus<span class="en">delete</span></button>
+      <button id="reset">⟲ Ulangi<span class="en">reset</span></button>
+      <button id="run">▶ Jalankan<span class="en">run</span></button>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <button id="next" hidden>Lanjut ➜<span class="en">next</span></button>
+  </div>
+</main>
+
+<script>
+// Arah: 0 atas, 1 kanan, 2 bawah, 3 kiri. Posisi: [kolom, baris]
+const LEVELS = [
+  { start:[0,4], dir:1, star:[3,4], walls:[] },
+  { start:[0,4], dir:1, star:[2,2], walls:[] },
+  { start:[0,4], dir:1, star:[4,4], walls:[[2,4],[2,3]] }
+];
+const LABEL = { move:'⬆ move', left:'↺ left', right:'↻ right' };
+const STEP = [[0,-1],[1,0],[0,1],[-1,0]];
+const $ = id => document.getElementById(id);
+
+let level = 0, program = [], pos, dir, running = false, finished = false;
+
+const same = (a,b) => a[0]===b[0] && a[1]===b[1];
+const say = (id, en) => $('msg').innerHTML = id + '<span class="en">' + en + '</span>';
+
+function draw(){
+  const L = LEVELS[level];
+  $('grid').innerHTML = '';
+  for(let y=0;y<5;y++) for(let x=0;x<5;x++){
+    const c = document.createElement('div');
+    c.className = 'cell';
+    if(L.walls.some(w => same(w,[x,y]))) c.classList.add('wall');
+    if(same(pos,[x,y])){
+      c.innerHTML = '<div class="robot" style="transform:rotate(' + dir*90 + 'deg)">▲</div>';
+    } else if(same(L.star,[x,y])) c.textContent = '⭐';
+    $('grid').appendChild(c);
+  }
+}
+
+function showProgram(active){
+  $('program').innerHTML = program.map((c,i) =>
+    '<span class="block' + (i===active?' active':'') + '">' + LABEL[c] + '</span>').join('');
+}
+
+function restart(){
+  pos = [...LEVELS[level].start];
+  dir = LEVELS[level].dir;
+  finished = false;
+  draw();
+}
+
+function load(){
+  program = [];
+  $('title').innerHTML = 'Tantangan ' + (level+1) + ' dari 3<span class="en">Challenge ' + (level+1) + ' of 3</span>';
+  $('next').hidden = true;
+  $('msg').innerHTML = '';
+  restart();
+  showProgram();
+}
+
+function lock(on){
+  running = on;
+  document.querySelectorAll('button').forEach(b => b.disabled = on);
+}
+
+async function run(){
+  if(!program.length) return say('Susun perintah dulu.', 'Add some commands first.');
+  restart();
+  lock(true);
+  say('Robot berjalan…', 'The robot is moving…');
+  const L = LEVELS[level];
+  for(let i=0;i<program.length;i++){
+    showProgram(i);
+    await new Promise(r => setTimeout(r,450));
+    if(program[i]==='left') dir = (dir+3)%4;
+    else if(program[i]==='right') dir = (dir+1)%4;
+    else {
+      const n = [pos[0]+STEP[dir][0], pos[1]+STEP[dir][1]];
+      if(n[0]<0||n[0]>4||n[1]<0||n[1]>4||L.walls.some(w => same(w,n))){
+        lock(false);
+        return say('Ups, robot menabrak! Cari bug-nya.', 'Oops, the robot crashed! Find the bug.');
+      }
+      pos = n;
+    }
+    draw();
+    if(same(pos,L.star)){ finished = true; break; }
+  }
+  lock(false);
+  if(!finished) return say('Belum sampai. Coba perbaiki!', 'Not there yet. Try to fix it!');
+  say('Hebat! Bintang didapat!', 'Great! You got the star!');
+  if(level < LEVELS.length-1) $('next').hidden = false;
+  else {
+    try { localStorage.setItem('badge1','yes'); } catch(e){}
+    showBadge();
+  }
+}
+
+function showBadge(){
+  $('badge').innerHTML = '<div class="card">🏅 <strong>Lencana Perintah</strong><span class="en">Commands Badge</span></div>';
+}
+
+document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => {
+  if(running || program.length>=20) return;
+  program.push(b.dataset.cmd);
+  showProgram();
+});
+$('undo').onclick = () => { program.pop(); showProgram(); };
+$('reset').onclick = load;
+$('run').onclick = run;
+$('next').onclick = () => { level++; load(); };
+
+try { if(localStorage.getItem('badge1')) showBadge(); } catch(e){}
+load();
+</script>
+</body>
+</html>
