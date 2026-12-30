@@ -292,6 +292,45 @@
     <button id="next11" class="mod" hidden>Lanjut ➜<span class="en">next</span></button>
   </div>
   </section>
+  <section id="m12" hidden>
+  <button class="mod back">← Peta belajar<span class="en">Learning map</span></button>
+  <div class="card">
+    <strong id="title_12"></strong>
+    <div id="step12_0">
+      <label>Aku mau membuat<span class="en">I want to make</span><select id="kind12">
+        <option value="">❔ pilih / choose</option><option value="quiz">❓ kuis / quiz</option>
+        <option value="counter">⭐ game klik / click game</option><option value="hobby">🎨 halaman hobi / hobby page</option></select></label>
+      <label>Judul karya<span class="en">Project title</span><input id="title12" maxlength="80" autocomplete="off"></label>
+      <label>Untuk siapa?<span class="en">Who is it for?</span><input id="user12" maxlength="80" autocomplete="off"></label>
+      <button id="plan12" class="mod">Mulai membuat ➜<span class="en">start building</span></button>
+    </div>
+    <div id="step12_1" hidden>
+      <textarea id="editor12" rows="14" aria-label="Kode / Code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <button id="test12" class="mod">▶ Jalankan dan uji<span class="en">run and test</span></button>
+      <iframe id="preview12" title="Hasil / Preview" sandbox="allow-scripts"></iframe>
+      <button id="ready12" class="mod">✔ Karyaku siap<span class="en">my project is ready</span></button>
+      <div class="two" style="margin-top:8px">
+        <button id="back12a">← Rencana<span class="en">plan</span></button>
+        <button id="template12">⟲ Contoh awal<span class="en">starter</span></button>
+      </div>
+    </div>
+    <div id="step12_2" hidden>
+      <p>Ceritakan kepada keluarga, lalu tulis jawabannya.<span class="en">Tell your family, then write the answers.</span></p>
+      <label>Apa yang dilakukan karyamu?<span class="en">What does your project do?</span><input id="talk1" maxlength="80" autocomplete="off"></label>
+      <label>Satu bug yang kamu perbaiki<span class="en">One bug you fixed</span><input id="talk2" maxlength="80" autocomplete="off"></label>
+      <label>Apa yang mau kamu tambahkan?<span class="en">What will you add next?</span><input id="talk3" maxlength="80" autocomplete="off"></label>
+      <label>Nama panggilan (untuk sertifikat)<span class="en">Nickname (for the certificate)</span><input id="nick12" maxlength="80" autocomplete="off"></label>
+      <button id="finish12" class="mod">🎓 Selesai<span class="en">finish</span></button>
+      <button id="work12" class="mod">⬇ Unduh karyaku<span class="en">download my project</span></button>
+      <button id="back12b" class="mod">← Ubah karya<span class="en">edit project</span></button>
+    </div>
+    <p id="msg12" aria-live="polite"></p>
+    <div id="cert12" hidden>
+      <canvas id="canvas12" width="800" height="560" role="img" aria-label="Sertifikat / Certificate"></canvas>
+      <button id="getcert12" class="mod">⬇ Unduh sertifikat<span class="en">download certificate</span></button>
+    </div>
+  </div>
+  </section>
 </main>
 
 <script src="inti.js"></script>
@@ -306,6 +345,7 @@
 <script src="modul9.js"></script>
 <script src="modul10.js"></script>
 <script src="modul11.js"></script>
+<script src="modul12.js"></script>
 <script src="peta.js"></script>
 </body>
 </html>

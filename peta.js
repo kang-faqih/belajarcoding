@@ -7,7 +7,7 @@ const MAP = [
 
 
 // Setiap modul baru cukup didaftarkan di sini
-const BADGES = ['Perintah / Commands','Perulangan / Loops','Keputusan / Decisions','Debugging','Variabel / Variables','Kejadian / Events','Fungsi / Functions','Proyek game / Game project','HTML & CSS','JavaScript','Data & AI'];
+const BADGES = ['Perintah / Commands','Perulangan / Loops','Keputusan / Decisions','Debugging','Variabel / Variables','Kejadian / Events','Fungsi / Functions','Proyek game / Game project','HTML & CSS','JavaScript','Data & AI','Karya akhir / Capstone'];
 const START = [
   () => { level = 0; load(); },
   () => { level2 = 0; load2(); },
@@ -19,7 +19,8 @@ const START = [
   () => load8(),
   () => { level9 = 0; load9(); },
   () => { level10 = 0; load10(); },
-  () => { level11 = 0; load11(); }
+  () => { level11 = 0; load11(); },
+  () => load12()
 ];
 
 function show(id){
@@ -31,6 +32,7 @@ function drawMap(){
   const badges = BADGES.map((b,i) => has('badge'+(i+1)) ? '🏅 ' + b : '').filter(Boolean);
   if(has('badge4')) badges.push('🏆 Level 1 selesai: Penjelajah / Explorer');
   if(has('badge8')) badges.push('🏆 Level 2 selesai: Pencipta / Creator');
+  if(has('badge12')) badges.push('🎓 Level 3 selesai: Inovator / Innovator');
   $('badge').innerHTML = badges.length ? '<div class="card"><strong>' + badges.join('<br>') + '</strong></div>' : '';
   $('modules').innerHTML = '';
   let n = 0;
